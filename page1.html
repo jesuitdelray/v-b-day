@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Вадос с Днем Рождения</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Russo+One&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Custom "Cringe" Styles */
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Russo One', sans-serif;
+            overflow: hidden;
+        }
+
+        .font-russo {
+            font-family: 'Russo One', sans-serif;
+        }
+        
+        .font-caveat {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Blinking Animation */
+        @keyframes blink {
+            0% { opacity: 1; color: #ff0000; }
+            50% { opacity: 0; color: #ffff00; }
+            100% { opacity: 1; color: #0000ff; }
+        }
+        .blink-text {
+            animation: blink 0.5s infinite;
+        }
+
+        /* Shake/Vibrate Animation */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .shake-element {
+            animation: shake 2s infinite;
+        }
+
+        /* Rainbow Text Shadow */
+        .cringe-shadow {
+            text-shadow: 4px 4px 0px #0000FF, -2px -2px 0px #00FF00;
+        }
+
+        /* Marquee Animation */
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: scroll-left 10s linear infinite;
+        }
+
+        /* Spin Animation for Decor */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-item {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        /* Explode Transition Simulation (CSS Scale Up) */
+        @keyframes explode-in {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .explode-entry {
+            animation: explode-in 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Word Art Style gradient simulation using background-clip */
+        .word-art {
+            background: #FF00CC; /* Fallback */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:red;"/><stop offset="50%" style="stop-color:yellow;"/><stop offset="100%" style="stop-color:blue;"/></linearGradient><rect width="100%" height="100%" fill="url(%23g)"/></svg>');
+            filter: drop-shadow(5px 5px 0px #000);
+            transform: skewY(-5deg);
+        }
+
+        .border-ridge {
+            border-style: ridge;
+        }
+    </style>
+</head>
+<body class="bg-yellow-300 w-[1280px] h-[720px] m-0 p-0 overflow-hidden relative">
+<!-- Background Chaos -->
+<div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(circle, #ff00ff 10%, transparent 10%), radial-gradient(circle, #00ffff 10%, transparent 10%); background-position: 0 0, 50px 50px; background-size: 100px 100px;"></div>
+<!-- Main Content Container -->
+<div class="w-full h-full flex flex-col justify-between relative z-10 p-8">
+<!-- Header Section: Crooked & Blinking -->
+<div class="flex justify-between items-start">
+<div class="transform -rotate-6 translate-y-4">
+<h1 class="font-russo text-9xl text-red-600 cringe-shadow shake-element">ВАДОС,</h1>
+</div>
+<!-- Animated GIF Decor: Explosion -->
+<div class="absolute top-10 left-1/2 transform -translate-x-1/2 -z-10 w-64 h-64">
+<img alt="Explosion" class="w-full h-full object-contain opacity-80" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+</div>
+<div class="transform rotate-12 mt-8 mr-12">
+<div class="bg-blue-600 text-white p-4 border-4 border-green-400 border-ridge transform skew-x-12 explode-entry">
+<p class="text-4xl font-bold font-mono blink-text">С ДНЁМ РОЖДЕНИЯ!</p>
+<p class="text-xl text-center">!!! 100% Party !!!</p>
+</div>
+</div>
+</div>
+<!-- Middle Section: The "Photo" & Clipart -->
+<div class="flex-1 flex items-center justify-center relative mt-4">
+<!-- Floating Elements (Stars/Emojis) -->
+<div class="absolute top-0 left-20 text-6xl spin-item">⭐</div>
+<div class="absolute bottom-20 right-40 text-7xl spin-item" style="animation-direction: reverse;">🔥</div>
+<!-- The Photo Frame -->
+<div class="relative bg-gradient-to-b from-gray-200 to-gray-400 p-4 border-8 border-red-500 border-double transform -rotate-3 hover:rotate-0 transition-transform duration-300 shadow-2xl" style="width: 450px;">
+<div class="bg-white border-2 border-black p-2">
+<!-- Placeholder for Vadik's photo using a funny accessible image -->
+<img alt="Fireworks Background" class="w-full h-64 object-cover mb-2 border border-gray-500" src="https://page.gensparksite.com/slides_images/96057e274da4e22defff98c316a4c94b.webp"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<!-- Overlay funny text/meme placeholder -->
+<div class="bg-white bg-opacity-80 p-2 transform rotate-6 border-2 border-red-600 rounded-full">
+<p class="font-caveat text-4xl text-black font-bold">ТУТ ФОТКА<br/>ВАДОСА</p>
+</div>
+</div>
+</div>
+<p class="text-center font-caveat text-3xl text-blue-800 mt-2 font-bold transform -rotate-1">"Красавчик года 2026"</p>
+<!-- Sticker -->
+<div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center border-4 border-dashed border-red-500 animate-bounce">
+<span class="font-bold text-red-600 text-xl transform rotate-12">TOP!</span>
+</div>
+</div>
+<!-- More Explosion GIFs -->
+<div class="absolute bottom-0 left-10 w-48 h-48 mix-blend-multiply">
+<img alt="Boom" class="w-full h-full object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+</div>
+</div>
+<!-- Footer Marquee -->
+<div class="bg-blue-700 border-t-4 border-white text-white py-2 mt-4 transform skew-y-1 relative overflow-hidden">
+<div class="marquee-container">
+<div class="marquee-content font-mono text-2xl font-bold">
+                    💥 СЕГОДНЯ ТЫ — ГЛАВНЫЙ БОСС ВЕЧЕРИНЫ! 💥 ГОТОВЬ ПЕЧЕНЬ! 💥 ПАЦАНЫ ТУТ! 💥 ПРИНИМАЙ ПОДАРКИ! 💥 ВАДОС — ЛЕГЕНДА! 💥
+                </div>
+</div>
+</div>
+<!-- Random "Under Construction" Vibe Text -->
+<div class="absolute bottom-24 right-4 transform rotate-12 opacity-70">
+<p class="text-xs font-mono bg-black text-green-400 p-1">DESIGN BY: THE BOYS</p>
+</div>
+</div>
+</body>
+</html>
+

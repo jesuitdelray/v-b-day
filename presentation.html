@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Вадос с Днем Рождения - Презентация</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Russo+One&family=Lobster&family=Pacifico&family=Comic+Neue:wght@700&family=Bangers&family=Press+Start+2P&display=swap" rel="stylesheet"/>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Russo One', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .font-russo { font-family: 'Russo One', sans-serif; }
+        .font-caveat { font-family: 'Caveat', cursive; }
+        .font-lobster { font-family: 'Lobster', cursive; }
+        .font-pacifico { font-family: 'Pacifico', cursive; }
+        .font-bangers { font-family: 'Bangers', cursive; }
+        .font-pixel { font-family: 'Press Start 2P', cursive; }
+
+        /* Blinking Animation */
+        @keyframes blink {
+            0% { opacity: 1; color: #ff0000; }
+            50% { opacity: 0; color: #ffff00; }
+            100% { opacity: 1; color: #0000ff; }
+        }
+        .blink-text {
+            animation: blink 0.5s infinite;
+        }
+
+        /* Shake/Vibrate Animation */
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .shake-element {
+            animation: shake 2s infinite;
+        }
+
+        .cringe-shadow {
+            text-shadow: 4px 4px 0px #0000FF, -2px -2px 0px #00FF00;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: scroll-left 10s linear infinite;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-item {
+            animation: spin-slow 4s linear infinite;
+        }
+
+        @keyframes explode-in {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .explode-entry {
+            animation: explode-in 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .border-ridge {
+            border-style: ridge;
+        }
+
+        .wordart-simple {
+            color: #FF0000;
+            text-shadow: 3px 3px 0 #FFFFFF, 5px 5px 0 #0000FF;
+            -webkit-text-stroke: 1px black;
+        }
+
+        @keyframes pulse-scale {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .pulse-anim { animation: pulse-scale 1s infinite; }
+
+        @keyframes wobble {
+            0% { transform: translateX(0%) rotate(0deg); }
+            15% { transform: translateX(-5%) rotate(-5deg); }
+            30% { transform: translateX(4%) rotate(3deg); }
+            45% { transform: translateX(-4%) rotate(-3deg); }
+            60% { transform: translateX(2%) rotate(2deg); }
+            75% { transform: translateX(-1%) rotate(-1deg); }
+            100% { transform: translateX(0%) rotate(0deg); }
+        }
+        .wobble-anim { animation: wobble 2s infinite; }
+
+        @keyframes float-up {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(20deg); opacity: 0; }
+        }
+        .float-emoji { animation: float-up 3s ease-in infinite; }
+
+        .wavy-line:nth-child(odd) {
+            transform: rotate(-2deg) translateX(-10px);
+        }
+        .wavy-line:nth-child(even) {
+            transform: rotate(2deg) translateX(10px);
+            color: #1d4ed8;
+        }
+
+        .text-hard-shadow {
+            text-shadow: 4px 4px 0px #000000;
+        }
+
+        @keyframes shake-hard {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-3px, -2px) rotate(-5deg); }
+            20% { transform: translate(-3px, 0px) rotate(5deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(5deg); }
+            50% { transform: translate(-1px, 2px) rotate(-5deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-5deg); }
+            80% { transform: translate(-1px, -1px) rotate(5deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-5deg); }
+        }
+        .shake-anim { animation: shake-hard 0.8s infinite; }
+
+        @keyframes blink-fast {
+            0% { opacity: 1; visibility: visible; }
+            50% { opacity: 0; visibility: hidden; }
+            100% { opacity: 1; visibility: visible; }
+        }
+        .blink-anim { animation: blink-fast 0.3s steps(1) infinite; }
+
+        @keyframes color-cycle {
+            0% { color: #ff0000; }
+            25% { color: #00ff00; }
+            50% { color: #0000ff; }
+            75% { color: #ffff00; }
+            100% { color: #ff0000; }
+        }
+        .color-anim { animation: color-cycle 0.5s infinite; }
+
+        @keyframes zoom-in-out {
+            0% { transform: scale(1) rotate(10deg); }
+            50% { transform: scale(1.2) rotate(15deg); }
+            100% { transform: scale(1) rotate(10deg); }
+        }
+        .zoom-anim { animation: zoom-in-out 1s infinite; }
+
+        .star-burst {
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .shadow-hard-green { box-shadow: 10px 10px 0px 0px #00ff00; }
+        .shadow-hard-red { box-shadow: -8px 8px 0px 0px #ff0000; }
+        .shadow-hard-blue { box-shadow: 8px -8px 0px 0px #0000ff; }
+        
+        .text-stroke {
+            -webkit-text-stroke: 2px black;
+            color: yellow;
+        }
+
+        @keyframes jitter {
+            0% { transform: translate(0,0) rotate(0deg); }
+            25% { transform: translate(2px,2px) rotate(-1deg); }
+            50% { transform: translate(-2px,-2px) rotate(1deg); }
+            75% { transform: translate(2px,-2px) rotate(0deg); }
+            100% { transform: translate(0,0) rotate(0deg); }
+        }
+        .jitter-anim { animation: jitter 0.2s infinite; }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            border: 1px solid #ccc;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .polaroid:hover {
+            z-index: 50;
+            transform: scale(1.1) rotate(0deg) !important;
+        }
+
+        .italy-stripe-green { background-color: #009246; }
+        .italy-stripe-white { background-color: #ffffff; }
+        .italy-stripe-red { background-color: #ce2b37; }
+
+        .neon-text-pink {
+            color: #fff;
+            text-shadow: 2px 2px 0px #ff00de, 4px 4px 0px #00ffff;
+        }
+        
+        .neon-text-green {
+            color: #ccff00;
+            text-shadow: 2px 2px 0px #000;
+            -webkit-text-stroke: 1px blue;
+        }
+
+        .neon-box {
+            background-color: #000;
+            border: 4px solid #fff;
+            box-shadow: 5px 5px 0px 0px #ff00de; 
+        }
+        
+        .neon-box-blue {
+            background-color: #000033;
+            border: 4px solid #00ffff;
+            box-shadow: -5px 5px 0px 0px #ffff00;
+        }
+
+        .neon-box-green {
+            background-color: #003300;
+            border: 4px solid #00ff00;
+            box-shadow: 5px -5px 0px 0px #ff0000;
+        }
+
+        @keyframes float-random {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(5px, -5px) rotate(2deg); }
+            50% { transform: translate(-3px, 5px) rotate(-1deg); }
+            75% { transform: translate(3px, 3px) rotate(1deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .float-anim { animation: float-random 3s infinite ease-in-out; }
+
+        @keyframes shake-violent {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-3px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 10s linear infinite;
+        }
+
+        .grid-bg {
+            background-image: 
+                linear-gradient(#333 1px, transparent 1px),
+                linear-gradient(90deg, #333 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .shadow-hard-yellow {
+            text-shadow: 4px 4px 0px #000, -2px -2px 0px #ffff00;
+        }
+        .shadow-hard-green {
+            text-shadow: 4px 4px 0px #000, 8px 8px 0px #00ff00;
+        }
+        
+        .stroke-black {
+            -webkit-text-stroke: 3px black;
+        }
+
+        @keyframes blink-crazy {
+            0% { opacity: 1; color: #ff0000; }
+            25% { opacity: 1; color: #ffff00; }
+            50% { opacity: 0.5; color: #ffffff; }
+            75% { opacity: 1; color: #00ff00; }
+            100% { opacity: 1; color: #ff0000; }
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(800px) rotate(720deg); opacity: 0; }
+        }
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            animation: confetti-fall 4s linear infinite;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SLIDE 1: Главная страница -->
+<section class="slide bg-yellow-300">
+    <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(circle, #ff00ff 10%, transparent 10%), radial-gradient(circle, #00ffff 10%, transparent 10%); background-position: 0 0, 50px 50px; background-size: 100px 100px;"></div>
+    <div class="w-full h-full flex flex-col justify-between relative z-10 p-8">
+        <div class="flex justify-between items-start">
+            <div class="transform -rotate-6 translate-y-4">
+                <h1 class="font-russo text-9xl text-red-600 cringe-shadow shake-element">ВАДОС,</h1>
+            </div>
+            <div class="absolute top-10 left-1/2 transform -translate-x-1/2 -z-10 w-64 h-64">
+                <img alt="Explosion" class="w-full h-full object-contain opacity-80" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+            </div>
+            <div class="transform rotate-12 mt-8 mr-12">
+                <div class="bg-blue-600 text-white p-4 border-4 border-green-400 border-ridge transform skew-x-12 explode-entry">
+                    <p class="text-4xl font-bold font-mono blink-text">С ДНЁМ РОЖДЕНИЯ!</p>
+                    <p class="text-xl text-center">!!! 100% Party !!!</p>
+                </div>
+            </div>
+        </div>
+        <div class="flex-1 flex items-center justify-center relative mt-4">
+            <div class="absolute top-0 left-20 text-6xl spin-item">⭐</div>
+            <div class="absolute bottom-20 right-40 text-7xl spin-item" style="animation-direction: reverse;">🔥</div>
+            <div class="relative bg-gradient-to-b from-gray-200 to-gray-400 p-4 border-8 border-red-500 border-double transform -rotate-3 hover:rotate-0 transition-transform duration-300 shadow-2xl" style="width: 450px;">
+                <div class="bg-white border-2 border-black p-2">
+                    <img alt="Fireworks Background" class="w-full h-64 object-cover mb-2 border border-gray-500" src="https://page.gensparksite.com/slides_images/96057e274da4e22defff98c316a4c94b.webp"/>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-white bg-opacity-80 p-2 transform rotate-6 border-2 border-red-600 rounded-full">
+                            <p class="font-caveat text-4xl text-black font-bold">ТУТ ФОТКА<br/>ВАДОСА</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center font-caveat text-3xl text-blue-800 mt-2 font-bold transform -rotate-1">"Красавчик года 2026"</p>
+                <div class="absolute -top-6 -right-6 w-24 h-24 bg-yellow-400 rounded-full flex items-center justify-center border-4 border-dashed border-red-500 animate-bounce">
+                    <span class="font-bold text-red-600 text-xl transform rotate-12">TOP!</span>
+                </div>
+            </div>
+            <div class="absolute bottom-0 left-10 w-48 h-48 mix-blend-multiply">
+                <img alt="Boom" class="w-full h-full object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+            </div>
+        </div>
+        <div class="bg-blue-700 border-t-4 border-white text-white py-2 mt-4 transform skew-y-1 relative overflow-hidden">
+            <div class="marquee-container">
+                <div class="marquee-content font-mono text-2xl font-bold">
+                    💥 СЕГОДНЯ ТЫ — ГЛАВНЫЙ БОСС ВЕЧЕРИНЫ! 💥 ГОТОВЬ ПЕЧЕНЬ! 💥 ПАЦАНЫ ТУТ! 💥 ПРИНИМАЙ ПОДАРКИ! 💥 ВАДОС — ЛЕГЕНДА! 💥
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-24 right-4 transform rotate-12 opacity-70">
+            <p class="text-xs font-mono bg-black text-green-400 p-1">DESIGN BY: THE BOYS</p>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 2: Пожелания -->
+<section class="slide bg-green-300 relative flex flex-col">
+    <div class="absolute inset-0 z-0 opacity-10 pointer-events-none overflow-hidden flex flex-wrap content-start">
+        <div class="w-full text-9xl leading-none select-none text-green-600 mix-blend-overlay break-words">
+            🎉 🎈 🎂 🎁 🥳 🎉 🎈 🎂 🎁 🥳 🎉 🎈 🎂 🎁 🥳
+            🎉 🎈 🎂 🎁 🥳 🎉 🎈 🎂 🎁 🥳 🎉 🎈 🎂 🎁 🥳
+            🎉 🎈 🎂 🎁 🥳 🎉 🎈 🎂 🎁 🥳 🎉 🎈 🎂 🎁 🥳
+        </div>
+    </div>
+    <div class="flex-1 flex flex-col items-center justify-center z-10 p-8 relative">
+        <div class="absolute top-8 right-12 transform rotate-12 z-20">
+            <div class="bg-orange-500 rounded-full w-32 h-32 flex items-center justify-center border-4 border-white shadow-xl wobble-anim">
+                <p class="font-russo text-white text-6xl shadow-md">5+</p>
+            </div>
+            <p class="text-center font-bold text-red-600 bg-white px-2 mt-1 rotate-6 border border-black text-sm">ОЦЕНКА ФОТО</p>
+        </div>
+        <div class="w-full text-center mb-8 transform -rotate-2">
+            <h1 class="font-russo text-7xl wordart-simple inline-block bg-yellow-200 px-6 py-2 border-4 border-dashed border-red-500 shadow-lg">
+                СЧАСТЬЯ И ЗДОРОВЬЯ!!!
+            </h1>
+            <p class="font-caveat text-4xl text-purple-800 mt-2 font-bold bg-white inline-block px-4 rotate-2 border-2 border-purple-500">
+                (от всей души душевно в душу)
+            </p>
+        </div>
+        <div class="w-3/4 bg-white bg-opacity-90 p-8 border-8 border-double border-blue-400 rounded-xl shadow-2xl relative transform rotate-1">
+            <div class="absolute -left-10 -top-10 text-8xl z-30 filter drop-shadow-lg pulse-anim">🌹</div>
+            <div class="absolute -right-8 -bottom-8 text-8xl z-30 filter drop-shadow-lg pulse-anim" style="animation-delay: 0.5s">🥂</div>
+            <div class="flex flex-col space-y-4 text-3xl font-bold font-comic">
+                <p class="wavy-line text-red-600 bg-yellow-100 p-2 border-b-2 border-red-300 inline-block self-start">
+                    — Счастья до потолка! 😜🎉
+                </p>
+                <p class="wavy-line text-blue-600 bg-green-100 p-2 border-b-2 border-blue-300 inline-block self-end">
+                    — Здоровья как у быка! 💪🐮
+                </p>
+                <p class="wavy-line text-green-600 bg-pink-100 p-2 border-b-2 border-green-300 inline-block self-center">
+                    — Удачи без рестарта! 🍀✨
+                </p>
+                <p class="wavy-line text-purple-600 bg-orange-100 p-2 border-b-2 border-purple-300 inline-block self-start">
+                    — Денег — мешками! 💰🧡
+                </p>
+                <p class="wavy-line text-pink-600 bg-blue-100 p-2 border-b-2 border-pink-300 inline-block self-end">
+                    — Любви — океанами! 🌊😘
+                </p>
+            </div>
+            <div class="absolute bottom-4 left-4 transform -rotate-6">
+                <div class="bg-orange-500 text-white px-4 py-2 rounded font-bold flex items-center border-2 border-white shadow-md cursor-pointer hover:bg-orange-600">
+                    <i class="fas fa-thumbs-up mr-2 text-2xl"></i>
+                    <span class="text-xl">Класс! 100500</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-10 left-20 z-20">
+        <div class="text-7xl float-emoji" style="animation-duration: 4s;">😍</div>
+    </div>
+    <div class="absolute top-40 left-10 z-20">
+        <div class="text-6xl float-emoji" style="animation-duration: 5s; animation-delay: 1s;">🔥</div>
+    </div>
+    <div class="absolute bottom-20 right-40 z-20">
+        <div class="text-7xl float-emoji" style="animation-duration: 3.5s; animation-delay: 0.5s;">👏</div>
+    </div>
+    <div class="absolute bottom-0 right-0 w-64 h-64 mix-blend-multiply pointer-events-none z-30 opacity-80">
+        <img alt="Boom" class="w-full h-full object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+    </div>
+    <div class="absolute bottom-0 w-full bg-red-600 text-yellow-300 py-1 border-t-4 border-yellow-400 z-40 overflow-hidden whitespace-nowrap">
+        <div class="inline-block text-2xl font-russo uppercase tracking-widest px-4" style="animation: scroll-left 15s linear infinite;">
+            ПОЗДРАВЛЯЕМ! ЖЕЛАЕМ ВСЕГО САМОГО НАИЛУЧШЕГО! ЧТОБ ХЕР СТОЯЛ И ДЕНЬГИ БЫЛИ! С ДНЮХОЙ БРАТАН! 🎂🎂🎂
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 3: Подарок Астра -->
+<section class="slide bg-blue-700 relative flex flex-col">
+    <div class="absolute inset-0 z-0 opacity-20 pointer-events-none overflow-hidden flex flex-wrap content-start transform -rotate-12 scale-150">
+        <div class="w-full text-8xl font-black text-white leading-none break-all" style="font-family: Arial, sans-serif;">
+            GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT
+            GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT
+            GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT
+            GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT GIFT
+        </div>
+    </div>
+    <div class="relative w-full h-full z-10 flex">
+        <div class="w-1/2 h-full flex flex-col justify-center items-start pl-16 space-y-8">
+            <div class="transform -rotate-6 relative">
+                <p class="font-russo text-6xl text-yellow-300 text-hard-shadow mb-2 border-4 border-black bg-red-600 p-2 inline-block transform skew-x-12">
+                    ДЕРЖИ ПОДАРОК
+                </p>
+                <p class="font-caveat text-5xl text-white transform rotate-3 ml-12 bg-black px-4 py-1 inline-block">
+                    (от пацанов)
+                </p>
+            </div>
+            <div class="relative mt-12 transform rotate-2">
+                <i class="fas fa-arrow-right text-8xl text-green-400 absolute -left-24 top-4 animate-bounce"></i>
+                <div class="bg-white p-6 border-8 border-dashed border-purple-500 shadow-2xl transform -skew-y-3">
+                    <p class="font-comic text-7xl font-bold text-center color-anim uppercase">
+                        АСТРА
+                    </p>
+                    <p class="text-xl text-center font-bold text-gray-500">(не цветок!)</p>
+                </div>
+            </div>
+            <div class="absolute bottom-12 left-12 transform rotate-12">
+                <p class="font-mono text-green-300 bg-blue-900 px-2 text-lg border border-white">
+                    LOADING: 99%...
+                </p>
+            </div>
+        </div>
+        <div class="w-1/2 h-full flex flex-col justify-center items-center relative pr-12">
+            <div class="relative transform rotate-6 hover:rotate-0 transition-transform duration-200 group">
+                <div class="absolute -top-16 -right-12 z-30 w-48 h-48 bg-yellow-400 star-burst flex items-center justify-center animate-spin-slow">
+                    <div class="w-40 h-40 bg-red-500 star-burst flex items-center justify-center animate-pulse">
+                        <p class="font-russo text-white text-4xl transform -rotate-12">ВАУ!!!</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 border-8 border-double border-yellow-400 shadow-[20px_20px_0px_0px_rgba(0,0,0,1)]">
+                    <img alt="Opel Astra" class="w-[500px] h-auto object-cover border-2 border-black shake-anim filter contrast-125 saturate-150" src="https://page.gensparksite.com/slides_images/0a534d8d128b566455485bb4dceb995e.webp"/>
+                </div>
+                <div class="absolute -bottom-10 -left-10 z-30 transform -rotate-12">
+                    <div class="bg-green-500 rounded-full w-32 h-32 flex flex-col items-center justify-center border-4 border-white shadow-xl zoom-anim">
+                        <p class="font-russo text-white text-4xl">ТОП</p>
+                        <p class="font-russo text-yellow-200 text-xl">ЖИР</p>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute top-20 right-20 text-6xl animate-bounce z-0">🔥</div>
+            <div class="absolute bottom-40 left-10 text-7xl animate-bounce z-40" style="animation-delay: 0.2s;">🔥</div>
+            <div class="absolute bottom-10 right-10 text-8xl animate-bounce z-40" style="animation-delay: 0.5s;">🔥</div>
+        </div>
+    </div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 pointer-events-none z-50 w-full h-full flex items-center justify-center opacity-40 mix-blend-screen">
+        <img alt="Explosion" class="w-[800px] h-[800px] object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+    </div>
+    <div class="absolute inset-0 border-[20px] border-red-500 blink-anim pointer-events-none z-50" style="animation-duration: 0.8s;"></div>
+</section>
+
+<!-- SLIDE 4: Коллаж Италия -->
+<section class="slide relative flex flex-col" style="background-color: #f3f4f6;">
+    <div class="absolute inset-0 z-0 flex transform -skew-x-12 scale-110">
+        <div class="w-1/3 h-full italy-stripe-green border-r-4 border-black"></div>
+        <div class="w-1/3 h-full italy-stripe-white border-r-4 border-black"></div>
+        <div class="w-1/3 h-full italy-stripe-red"></div>
+    </div>
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-10 left-10 text-9xl opacity-20 animate-bounce">🍕</div>
+        <div class="absolute bottom-10 right-10 text-9xl opacity-20 animate-bounce" style="animation-delay: 0.5s">🍝</div>
+        <div class="absolute top-1/2 left-1/2 text-9xl opacity-20 animate-spin-slow">🛵</div>
+    </div>
+    <div class="relative w-full h-full z-10 p-8">
+        <div class="absolute top-4 left-1/2 transform -translate-x-1/2 z-40 rotate-2">
+            <h1 class="font-bangers text-8xl text-yellow-300 text-stroke drop-shadow-lg tracking-wider">
+                MAMMA MIA!
+            </h1>
+            <div class="bg-blue-600 text-white font-mono text-xl px-2 py-1 absolute -bottom-4 right-0 transform rotate-12 border-2 border-white blink-fast">
+                <p>SPOILER ALERT!!!</p>
+            </div>
+        </div>
+        <div class="polaroid absolute top-24 left-16 w-80 transform -rotate-12 shadow-hard-red z-10">
+            <img alt="Lake Como" class="w-full h-56 object-cover border border-gray-200" src="https://page.gensparksite.com/slides_images/dbbe9133c0536172dff99dc82314fce3.webp"/>
+            <p class="font-caveat text-4xl text-center mt-2 text-black font-bold">Bella Vita! 🇮🇹</p>
+            <div class="absolute -top-6 -left-6 text-6xl jitter-anim">🤌</div>
+        </div>
+        <div class="polaroid absolute top-32 right-32 w-72 transform rotate-6 shadow-hard-green z-20">
+            <img alt="Vespa Pizza" class="w-full h-48 object-cover border border-gray-200" src="https://page.gensparksite.com/slides_images/48a646c6d2daafd7150da09aba8eb524.webp"/>
+            <p class="font-comic text-2xl text-center mt-2 font-bold text-red-600 bg-yellow-200">ВРУМ ВРУМ 🛵</p>
+        </div>
+        <div class="polaroid absolute bottom-12 left-1/3 w-64 transform -rotate-3 shadow-hard-blue z-30">
+            <img alt="Italian Food" class="w-full h-48 object-cover border border-gray-200" src="https://page.gensparksite.com/slides_images/a174fed7f813899e9bb435329d24a210.webp"/>
+            <p class="font-russo text-xl text-center mt-2 text-green-700">ЖРАТВА!!</p>
+        </div>
+        <div class="absolute bottom-20 left-10 transform rotate-12 z-40">
+            <div class="bg-white border-4 border-black p-4 rounded-full relative">
+                <p class="font-comic text-4xl font-bold text-purple-600">BELLA!</p>
+                <div class="absolute w-6 h-6 bg-white border-r-4 border-b-4 border-black transform rotate-45 -bottom-3 left-10"></div>
+            </div>
+        </div>
+        <div class="absolute top-40 right-10 transform -rotate-12 z-40">
+            <div class="bg-yellow-400 border-4 border-red-500 p-6 relative" style="clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%);">
+                <p class="font-russo text-3xl text-red-700">CIAO!</p>
+            </div>
+        </div>
+        <div class="absolute bottom-5 right-5 w-40 h-40 z-50 mix-blend-multiply pointer-events-none">
+            <img alt="Explosion" class="w-full h-full object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+        </div>
+        <div class="absolute bottom-80 left-0 w-full transform -rotate-45 z-0 opacity-40">
+            <div class="bg-yellow-300 border-y-4 border-black py-2 overflow-hidden whitespace-nowrap">
+                <p class="text-4xl font-mono font-bold animate-pulse text-black">
+                    ITALY 2026 *** ITALY 2026 *** ITALY 2026 *** ITALY 2026 ***
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 5: Суть подарка -->
+<section class="slide relative flex flex-col grid-bg" style="background-color: #1a1a2e;">
+    <div class="absolute inset-0 z-0 pointer-events-none opacity-20">
+        <i class="fas fa-gift text-9xl text-pink-500 absolute top-10 left-20 animate-spin"></i>
+        <i class="fas fa-glass-cheers text-9xl text-green-500 absolute bottom-20 right-40 animate-bounce"></i>
+        <i class="fas fa-plane text-9xl text-blue-500 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -rotate-45"></i>
+    </div>
+    <div class="absolute top-8 left-8 z-20 transform -rotate-3">
+        <div class="bg-yellow-400 p-2 border-4 border-black shadow-[8px_8px_0px_#ff0000]">
+            <h1 class="font-russo text-6xl text-black uppercase tracking-tighter">
+                СУТЬ ПОДАРКА
+            </h1>
+        </div>
+        <p class="font-caveat text-4xl text-white mt-2 ml-4 bg-red-600 inline-block px-4 rotate-2 border-2 border-white">
+            (читай внимательно!)
+        </p>
+    </div>
+    <div class="relative w-full h-full z-10 p-16 flex items-center justify-center">
+        <div class="absolute top-24 right-20 z-30 transform rotate-6 float-anim">
+            <div class="bg-black border-8 border-double border-pink-500 p-6 text-center shadow-[0_0_20px_#ff00de]">
+                <p class="font-russo text-5xl text-white mb-2">УИКЕНД</p>
+                <p class="font-russo text-6xl text-yellow-300">НА ОЗЕРЕ КОМО</p>
+                <p class="text-4xl mt-2">🇮🇹 🇮🇹 🇮🇹</p>
+            </div>
+        </div>
+        <div class="absolute top-64 left-32 z-20 transform -rotate-12 hover:scale-110 transition-transform cursor-pointer">
+            <div class="neon-box-blue p-4 flex flex-col items-center w-48">
+                <i class="fas fa-plane-departure text-5xl text-cyan-300 mb-2 shake-anim"></i>
+                <p class="font-pixel text-sm text-cyan-300">ПЕРЕЛЁТ</p>
+                <p class="font-bold text-white text-xs mt-1">ТУДА-ОБРАТНО</p>
+            </div>
+        </div>
+        <div class="absolute bottom-32 left-64 z-20 transform rotate-12 hover:scale-110 transition-transform">
+            <div class="neon-box-green p-4 flex flex-col items-center w-56">
+                <i class="fas fa-bed text-5xl text-green-300 mb-2"></i>
+                <p class="font-russo text-2xl text-green-300">3 НОЧИ</p>
+                <p class="font-comic text-white text-sm bg-black px-1">не спать!</p>
+            </div>
+        </div>
+        <div class="absolute bottom-24 right-1/3 z-20 transform -rotate-6 hover:scale-110 transition-transform">
+            <div class="bg-purple-900 border-4 border-white p-4 w-64 shadow-[8px_8px_0px_#000]">
+                <div class="flex items-center justify-between">
+                    <i class="fas fa-ship text-4xl text-white animate-pulse"></i>
+                    <div class="text-right">
+                        <p class="font-russo text-xl text-yellow-300">ПРОГУЛКА</p>
+                        <p class="font-caveat text-xl text-white">по озеру</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute top-52 left-1/2 z-20 transform rotate-12 hover:scale-110 transition-transform">
+            <div class="bg-orange-500 border-4 border-yellow-300 p-2 w-48 shadow-lg transform skew-x-12">
+                <div class="flex flex-col items-center">
+                    <i class="fas fa-cocktail text-5xl text-yellow-100 mb-1"></i>
+                    <p class="font-russo text-xl text-white stroke-black">АПЕРОЛЬ</p>
+                    <p class="text-xs font-bold text-black bg-white px-2">НА ЗАКАТЕ</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-40 right-24 z-20 transform -rotate-12">
+            <div class="bg-white border-4 border-black p-2 pb-8 shadow-xl w-40 transform rotate-3">
+                <div class="bg-gray-800 h-24 w-full flex items-center justify-center overflow-hidden">
+                    <i class="fas fa-camera text-4xl text-white"></i>
+                </div>
+                <p class="font-caveat text-xl font-bold text-center mt-2 leading-none">Фоточки на виллах</p>
+            </div>
+            <div class="absolute -top-4 -right-4 bg-red-600 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-xs border-2 border-white animate-spin-slow">
+                TOP
+            </div>
+        </div>
+        <div class="absolute bottom-4 right-4 z-40 transform -rotate-2">
+            <div class="bg-blue-600 border-4 border-white p-4 blink-anim">
+                <p class="font-pixel text-xl text-yellow-300 text-center leading-loose">
+                    С ТЕБЯ:<br/>
+                    <span class="text-white bg-black px-2">1. ПАСПОРТ</span><br/>
+                    <span class="text-white bg-black px-2">2. ДАТЫ</span>
+                </p>
+            </div>
+            <i class="fas fa-hand-point-left text-6xl text-white absolute -left-16 top-1/2 transform -translate-y-1/2 animate-bounce"></i>
+        </div>
+    </div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 mix-blend-screen pointer-events-none z-50 opacity-60">
+        <img alt="Explosion" class="w-full h-full object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+    </div>
+    <div class="absolute top-0 w-full bg-red-600 text-white py-1 border-b-4 border-yellow-400 z-50 overflow-hidden">
+        <div class="marquee-content font-mono font-bold text-lg">
+            ⚠️ ВНИМАНИЕ! ПОДАРОК НЕ ПОДЛЕЖИТ ВОЗВРАТУ! ⚠️ ГОТОВЬ ЧЕМОДАНЫ! ⚠️ ВАДОС ЕДЕТ В ИТАЛИЮ! ⚠️ PREGO! ⚠️ GRAZIE! ⚠️
+        </div>
+    </div>
+</section>
+
+<!-- SLIDE 6: Финал -->
+<section class="slide relative flex flex-col items-center justify-center" style="background-color: #000;">
+    <div class="absolute inset-0 z-0 opacity-60 pointer-events-none">
+        <img alt="Fireworks Background" class="w-full h-full object-cover" src="https://page.gensparksite.com/slides_images/96057e274da4e22defff98c316a4c94b.webp"/>
+    </div>
+    <div class="absolute top-0 left-10 bg-red-500 confetti" style="animation-delay: 0s;"></div>
+    <div class="absolute top-0 left-1/4 bg-blue-500 confetti" style="animation-delay: 1s;"></div>
+    <div class="absolute top-0 left-1/2 bg-yellow-500 confetti" style="animation-delay: 2s;"></div>
+    <div class="absolute top-0 right-1/4 bg-green-500 confetti" style="animation-delay: 0.5s;"></div>
+    <div class="absolute top-0 right-10 bg-pink-500 confetti" style="animation-delay: 1.5s;"></div>
+    <div class="absolute top-0 left-1/3 bg-white confetti" style="animation-delay: 2.5s;"></div>
+    <div class="absolute top-0 right-1/3 bg-purple-500 confetti" style="animation-delay: 0.8s;"></div>
+    <div class="absolute inset-0 z-0 flex flex-wrap content-center justify-center opacity-30 pointer-events-none transform rotate-12 scale-125">
+        <p class="text-9xl font-bangers text-white m-8 opacity-20">BOOM</p>
+        <p class="text-9xl font-bangers text-yellow-500 m-8 opacity-20">BANG</p>
+        <p class="text-9xl font-bangers text-red-500 m-8 opacity-20">POW</p>
+    </div>
+    <div class="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 border-[16px] border-double border-red-500 shadow-[inset_0_0_50px_rgba(255,0,0,0.5)]">
+        <div class="transform -rotate-6 mb-4 relative z-20">
+            <h1 class="font-russo text-9xl text-yellow-300 stroke-black shadow-hard-yellow tracking-widest uppercase">
+                РАСТИ БОЛЬШОЙ
+            </h1>
+            <div class="absolute -top-16 -right-12 transform rotate-12">
+                <div class="bg-blue-600 text-white font-pixel text-sm p-4 border-4 border-white animate-bounce shadow-lg">
+                    <p>LEVEL 100</p>
+                    <p>BOSS</p>
+                </div>
+            </div>
+        </div>
+        <div class="transform rotate-3 mt-4 relative z-20">
+            <h1 class="font-russo text-8xl text-green-400 stroke-black shadow-hard-green tracking-widest uppercase">
+                НЕ БУДЬ ЛАПШОЙ
+            </h1>
+            <i class="fas fa-bowl-noodle text-7xl text-orange-400 absolute -left-24 top-0 spin-anim border-4 border-white rounded-full p-2 bg-black"></i>
+            <i class="fas fa-xmark text-9xl text-red-600 absolute -left-24 top-0 animate-pulse font-bold"></i>
+        </div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none z-10 flex items-center justify-center">
+            <img alt="Explosion" class="w-[700px] h-[700px] object-contain opacity-90 mix-blend-screen shake-anim" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+        </div>
+        <div class="mt-20 transform -skew-x-12 relative z-30">
+            <div class="bg-black p-6 border-4 border-white shadow-[10px_10px_0px_#ff00ff]">
+                <p class="font-bangers text-8xl text-white blink-anim text-center leading-none" style="animation: blink-crazy 0.3s steps(1) infinite;">
+                    ЗА ВАДОСА — БАХ!
+                </p>
+            </div>
+        </div>
+        <div class="absolute bottom-20 left-10 text-8xl animate-bounce z-30">🎁</div>
+        <div class="absolute top-32 right-10 text-8xl animate-bounce z-30" style="animation-delay: 0.3s;">🍺</div>
+        <div class="absolute bottom-32 right-32 text-8xl animate-pulse z-0 opacity-50">🎉</div>
+    </div>
+    <div class="absolute bottom-0 w-full bg-yellow-400 border-t-4 border-black py-2 z-40 overflow-hidden whitespace-nowrap">
+        <div class="marquee-container font-mono text-3xl font-bold text-black">
+            С ДНЁМ РОЖДЕНИЯ!!! 🔥 ВАДОС — ЛЕГЕНДА 🔥 БУХАЕМ ДО УТРА 🔥 ИТАЛИЯ ЖДЕТ 🔥 АСТРА ВАЛИТ 🔥 СЧАСТЬЯ ЗДОРОВЬЯ 🔥
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
+

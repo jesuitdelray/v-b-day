@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Коллаж: Италия/Комо</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Russo+One&amp;family=Lobster&amp;family=Comic+Neue:wght@700&amp;family=Bangers&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Comic Sans MS', 'Comic Neue', sans-serif;
+            overflow: hidden;
+            background-color: #f3f4f6;
+        }
+
+        .font-russo { font-family: 'Russo One', sans-serif; }
+        .font-caveat { font-family: 'Caveat', cursive; }
+        .font-bangers { font-family: 'Bangers', cursive; }
+
+        /* Cringe Shadows */
+        .shadow-hard-green { box-shadow: 10px 10px 0px 0px #00ff00; }
+        .shadow-hard-red { box-shadow: -8px 8px 0px 0px #ff0000; }
+        .shadow-hard-blue { box-shadow: 8px -8px 0px 0px #0000ff; }
+        
+        .text-stroke {
+            -webkit-text-stroke: 2px black;
+            color: yellow;
+        }
+
+        /* Animations */
+        @keyframes jitter {
+            0% { transform: translate(0,0) rotate(0deg); }
+            25% { transform: translate(2px,2px) rotate(-1deg); }
+            50% { transform: translate(-2px,-2px) rotate(1deg); }
+            75% { transform: translate(2px,-2px) rotate(0deg); }
+            100% { transform: translate(0,0) rotate(0deg); }
+        }
+        .jitter-anim { animation: jitter 0.2s infinite; }
+
+        @keyframes spin-crazy {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .spin-anim { animation: spin-crazy 3s linear infinite; }
+
+        @keyframes flash-bg {
+            0% { background-color: #ff0000; }
+            33% { background-color: #ffffff; }
+            66% { background-color: #00ff00; }
+            100% { background-color: #ff0000; }
+        }
+        .flash-border { animation: flash-bg 1s infinite; }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .blink-fast { animation: blink 0.5s infinite; }
+
+        /* Polaroid Style */
+        .polaroid {
+            background: white;
+            padding: 10px 10px 40px 10px;
+            border: 1px solid #ccc;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        .polaroid:hover {
+            z-index: 50;
+            transform: scale(1.1) rotate(0deg) !important;
+        }
+
+        .italy-stripe-green { background-color: #009246; }
+        .italy-stripe-white { background-color: #ffffff; }
+        .italy-stripe-red { background-color: #ce2b37; }
+    </style>
+</head>
+<body class="w-[1280px] h-[720px] m-0 p-0 overflow-hidden relative flex flex-col">
+<!-- Background: Cringe Italian Flag -->
+<div class="absolute inset-0 z-0 flex transform -skew-x-12 scale-110">
+<div class="w-1/3 h-full italy-stripe-green border-r-4 border-black"></div>
+<div class="w-1/3 h-full italy-stripe-white border-r-4 border-black"></div>
+<div class="w-1/3 h-full italy-stripe-red"></div>
+</div>
+<!-- Floating Background Emojis -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute top-10 left-10 text-9xl opacity-20 animate-bounce">🍕</div>
+<div class="absolute bottom-10 right-10 text-9xl opacity-20 animate-bounce" style="animation-delay: 0.5s">🍝</div>
+<div class="absolute top-1/2 left-1/2 text-9xl opacity-20 animate-spin-slow">🛵</div>
+</div>
+<!-- Main Content -->
+<div class="relative w-full h-full z-10 p-8">
+<!-- Header Text -->
+<div class="absolute top-4 left-1/2 transform -translate-x-1/2 z-40 rotate-2">
+<h1 class="font-bangers text-8xl text-yellow-300 text-stroke drop-shadow-lg tracking-wider">
+                MAMMA MIA!
+            </h1>
+<div class="bg-blue-600 text-white font-mono text-xl px-2 py-1 absolute -bottom-4 right-0 transform rotate-12 border-2 border-white blink-fast">
+<p>SPOILER ALERT!!!</p>
+</div>
+</div>
+<!-- Polaroid 1: Lake Como View -->
+<div class="polaroid absolute top-24 left-16 w-80 transform -rotate-12 shadow-hard-red z-10">
+<img alt="Lake Como" class="w-full h-56 object-cover border border-gray-200" src="https://page.gensparksite.com/slides_images/dbbe9133c0536172dff99dc82314fce3.webp"/>
+<p class="font-caveat text-4xl text-center mt-2 text-black font-bold">Bella Vita! 🇮🇹</p>
+<div class="absolute -top-6 -left-6 text-6xl jitter-anim">🤌</div>
+</div>
+<!-- Polaroid 2: Pizza/Vespa -->
+<div class="polaroid absolute top-32 right-32 w-72 transform rotate-6 shadow-hard-green z-20">
+<img alt="Vespa Pizza" class="w-full h-48 object-cover border border-gray-200" src="https://page.gensparksite.com/slides_images/48a646c6d2daafd7150da09aba8eb524.webp"/>
+<p class="font-comic text-2xl text-center mt-2 font-bold text-red-600 bg-yellow-200">ВРУМ ВРУМ 🛵</p>
+</div>
+<!-- Polaroid 3: Food/Gelato -->
+<div class="polaroid absolute bottom-12 left-1/3 w-64 transform -rotate-3 shadow-hard-blue z-30">
+<img alt="Italian Food" class="w-full h-48 object-cover border border-gray-200" src="https://page.gensparksite.com/slides_images/a174fed7f813899e9bb435329d24a210.webp"/>
+<p class="font-russo text-xl text-center mt-2 text-green-700">ЖРАТВА!!</p>
+</div>
+<!-- Speech Bubbles & Stickers -->
+<div class="absolute bottom-20 left-10 transform rotate-12 z-40">
+<div class="bg-white border-4 border-black p-4 rounded-full relative">
+<p class="font-comic text-4xl font-bold text-purple-600">BELLA!</p>
+<div class="absolute w-6 h-6 bg-white border-r-4 border-b-4 border-black transform rotate-45 -bottom-3 left-10"></div>
+</div>
+</div>
+<div class="absolute top-40 right-10 transform -rotate-12 z-40">
+<div class="bg-yellow-400 border-4 border-red-500 p-6 relative" style="clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%);">
+<p class="font-russo text-3xl text-red-700">CIAO!</p>
+</div>
+</div>
+<!-- Random Graphics -->
+<div class="absolute top-20 right-1/3 transform rotate-45 z-0">
+<div class="border-4 border-dashed border-white w-48 h-48 rounded-full flex items-center justify-center opacity-50">
+<p class="text-white font-bold text-2xl transform -rotate-45">МЕСТО ДЛЯ РЕКЛАМЫ</p>
+</div>
+</div>
+<!-- Animated "Internet 1.0" Gif -->
+<div class="absolute bottom-5 right-5 w-40 h-40 z-50 mix-blend-multiply pointer-events-none">
+<img alt="Explosion" class="w-full h-full object-contain" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+</div>
+<!-- Marquee Line -->
+<div class="absolute bottom-80 left-0 w-full transform -rotate-45 z-0 opacity-40">
+<div class="bg-yellow-300 border-y-4 border-black py-2 overflow-hidden whitespace-nowrap">
+<p class="text-4xl font-mono font-bold animate-pulse text-black">
+                     ITALY 2026 *** ITALY 2026 *** ITALY 2026 *** ITALY 2026 ***
+                 </p>
+</div>
+</div>
+</div>
+<!-- Explode Transition Overlay -->
+<div class="absolute inset-0 pointer-events-none z-[100] flex items-center justify-center opacity-0 animate-[ping_1s_ease-in-out_1]">
+<div class="w-full h-full bg-white opacity-50"></div>
+</div>
+</body>
+</html>
+

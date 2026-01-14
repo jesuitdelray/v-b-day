@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Финал: Мем и салют</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Comic+Neue:wght@700&amp;family=Bangers&amp;family=Press+Start+2P&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Comic Neue', 'Comic Sans MS', sans-serif;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .font-russo { font-family: 'Russo One', sans-serif; }
+        .font-bangers { font-family: 'Bangers', cursive; }
+        .font-pixel { font-family: 'Press Start 2P', cursive; }
+
+        /* Hard Text Shadows for Impact */
+        .shadow-hard-yellow {
+            text-shadow: 4px 4px 0px #000, -2px -2px 0px #ffff00;
+        }
+        .shadow-hard-green {
+            text-shadow: 4px 4px 0px #000, 8px 8px 0px #00ff00;
+        }
+        
+        .stroke-black {
+            -webkit-text-stroke: 3px black;
+        }
+
+        /* Animations */
+        @keyframes blink-crazy {
+            0% { opacity: 1; color: #ff0000; }
+            25% { opacity: 1; color: #ffff00; }
+            50% { opacity: 0.5; color: #ffffff; }
+            75% { opacity: 1; color: #00ff00; }
+            100% { opacity: 1; color: #ff0000; }
+        }
+        .blink-anim { animation: blink-crazy 0.3s steps(1) infinite; }
+
+        @keyframes shake-violent {
+            0% { transform: translate(0,0) rotate(0deg); }
+            10% { transform: translate(-5px,-5px) rotate(-2deg); }
+            20% { transform: translate(5px,5px) rotate(2deg); }
+            30% { transform: translate(-5px,5px) rotate(-2deg); }
+            40% { transform: translate(5px,-5px) rotate(2deg); }
+            50% { transform: translate(0,0) rotate(0deg); }
+            100% { transform: translate(0,0) rotate(0deg); }
+        }
+        .shake-anim { animation: shake-violent 0.8s infinite; }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(800px) rotate(720deg); opacity: 0; }
+        }
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            animation: confetti-fall 4s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-container {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 8s linear infinite;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-anim { animation: spin-slow 10s linear infinite; }
+    </style>
+</head>
+<body class="w-[1280px] h-[720px] m-0 p-0 overflow-hidden relative flex flex-col items-center justify-center">
+<!-- Background Fireworks Image (Low Opacity) -->
+<div class="absolute inset-0 z-0 opacity-60 pointer-events-none">
+<img alt="Fireworks Background" class="w-full h-full object-cover" src="https://page.gensparksite.com/slides_images/96057e274da4e22defff98c316a4c94b.webp"/>
+</div>
+<!-- Confetti Layer (Manual Divs for simplicity) -->
+<div class="absolute top-0 left-10 bg-red-500 confetti" style="animation-delay: 0s;"></div>
+<div class="absolute top-0 left-1/4 bg-blue-500 confetti" style="animation-delay: 1s;"></div>
+<div class="absolute top-0 left-1/2 bg-yellow-500 confetti" style="animation-delay: 2s;"></div>
+<div class="absolute top-0 right-1/4 bg-green-500 confetti" style="animation-delay: 0.5s;"></div>
+<div class="absolute top-0 right-10 bg-pink-500 confetti" style="animation-delay: 1.5s;"></div>
+<div class="absolute top-0 left-1/3 bg-white confetti" style="animation-delay: 2.5s;"></div>
+<div class="absolute top-0 right-1/3 bg-purple-500 confetti" style="animation-delay: 0.8s;"></div>
+<div class="absolute inset-0 z-0 flex flex-wrap content-center justify-center opacity-30 pointer-events-none transform rotate-12 scale-125">
+<p class="text-9xl font-bangers text-white m-8 opacity-20">BOOM</p>
+<p class="text-9xl font-bangers text-yellow-500 m-8 opacity-20">BANG</p>
+<p class="text-9xl font-bangers text-red-500 m-8 opacity-20">POW</p>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex flex-col items-center justify-center w-full h-full p-4 border-[16px] border-double border-red-500 shadow-[inset_0_0_50px_rgba(255,0,0,0.5)]">
+<!-- Upper Text: Расти Большой -->
+<div class="transform -rotate-6 mb-4 relative z-20">
+<h1 class="font-russo text-9xl text-yellow-300 stroke-black shadow-hard-yellow tracking-widest uppercase">
+                РАСТИ БОЛЬШОЙ
+            </h1>
+<!-- Random Sticker -->
+<div class="absolute -top-16 -right-12 transform rotate-12">
+<div class="bg-blue-600 text-white font-pixel text-sm p-4 border-4 border-white animate-bounce shadow-lg">
+<p>LEVEL 100</p>
+<p>BOSS</p>
+</div>
+</div>
+</div>
+<!-- Lower Text: Не будь лапшой -->
+<div class="transform rotate-3 mt-4 relative z-20">
+<h1 class="font-russo text-8xl text-green-400 stroke-black shadow-hard-green tracking-widest uppercase">
+                НЕ БУДЬ ЛАПШОЙ
+            </h1>
+<i class="fas fa-bowl-noodle text-7xl text-orange-400 absolute -left-24 top-0 spin-anim border-4 border-white rounded-full p-2 bg-black"></i>
+<i class="fas fa-xmark text-9xl text-red-600 absolute -left-24 top-0 animate-pulse font-bold"></i>
+</div>
+<!-- Explosion Overlay (Visual Center) -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-none z-10 flex items-center justify-center">
+<img alt="Explosion" class="w-[700px] h-[700px] object-contain opacity-90 mix-blend-screen shake-anim" src="https://page.gensparksite.com/slides_images/42f3deb9ad27557c0c935acbe96220db.webp"/>
+</div>
+<!-- Bottom Caption: BAAAAH -->
+<div class="mt-20 transform -skew-x-12 relative z-30">
+<div class="bg-black p-6 border-4 border-white shadow-[10px_10px_0px_#ff00ff]">
+<p class="font-bangers text-8xl text-white blink-anim text-center leading-none">
+                    ЗА ВАДОСА — БАХ!
+                </p>
+</div>
+</div>
+<!-- Decorative Floating Icons -->
+<div class="absolute bottom-20 left-10 text-8xl animate-bounce z-30">🎁</div>
+<div class="absolute top-32 right-10 text-8xl animate-bounce z-30" style="animation-delay: 0.3s;">🍺</div>
+<div class="absolute bottom-32 right-32 text-8xl animate-pulse z-0 opacity-50">🎉</div>
+</div>
+<!-- Marquee Footer -->
+<div class="absolute bottom-0 w-full bg-yellow-400 border-t-4 border-black py-2 z-40 overflow-hidden whitespace-nowrap">
+<div class="marquee-container font-mono text-3xl font-bold text-black">
+            С ДНЁМ РОЖДЕНИЯ!!! 🔥 ВАДОС — ЛЕГЕНДА 🔥 БУХАЕМ ДО УТРА 🔥 ИТАЛИЯ ЖДЕТ 🔥 АСТРА ВАЛИТ 🔥 СЧАСТЬЯ ЗДОРОВЬЯ 🔥
+        </div>
+</div>
+</body>
+</html>
+

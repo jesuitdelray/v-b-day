@@ -1,0 +1,13 @@
+{
+  "name": "v-vados",
+  "version": "1.0.0",
+  "description": "Birthday celebration pages for Вадос",
+  "scripts": {
+    "start": "npx http-server -p 8080 -o",
+    "dev": "npx http-server -p 8080 -o"
+  },
+  "keywords": ["birthday", "celebration"],
+  "author": "",
+  "license": "ISC"
+}
+
